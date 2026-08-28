@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoCash - Loan Application</title>
+    <title>Somali Salaam Bank - Loan Application</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         * {
@@ -48,17 +48,10 @@
             color: #333;
         }
         
-        .logo {
-            font-size: 28px;
-            font-weight: 700;
-        }
-        
-        .logo-eco {
-            color: #0066ff;
-        }
-        
-        .logo-cash {
-            color: #ff0000;
+        .logo img {
+            height: clamp(32px, 8vw, 42px);
+            width: auto;
+            display: block;
         }
         
         .card {
@@ -87,6 +80,7 @@
             font-size: 26px;
             font-weight: 700;
             margin-bottom: 15px;
+            color: #1a5c2a;
         }
         
         .progress-bar {
@@ -101,7 +95,7 @@
         .progress-fill {
             width: 100%;
             height: 100%;
-            background: linear-gradient(to right, #4361ee, #7209b7);
+            background: linear-gradient(to right, #1a7a3a, #d4a017);
         }
         
         .step-text {
@@ -127,8 +121,14 @@
             margin-bottom: 16px;
         }
         
+        .form-select:focus,
+        .form-input:focus {
+            border-color: #1a7a3a;
+            outline: none;
+        }
+        
         .summary-box {
-            background: #f8f9ff;
+            background: #e8f5e9;
             padding: 16px;
             border-radius: 16px;
             font-size: 14px;
@@ -143,7 +143,7 @@
         
         .summary-value {
             font-weight: 600;
-            color: #333;
+            color: #1a5c2a;
         }
         
         .btn-group {
@@ -168,9 +168,13 @@
         }
         
         .submit-btn {
-            background: linear-gradient(to right, #4361ee, #7209b7);
+            background: linear-gradient(to right, #1a7a3a, #d4a017);
             color: white;
             position: relative;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #145c2a, #b8860b);
         }
         
         footer {
@@ -181,7 +185,6 @@
             width: 100%;
             max-width: 480px;
         }
-        /* Spinner Overlay - Transparent Bluish */
         
         #spinnerOverlay {
             position: fixed;
@@ -189,8 +192,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 102, 255, 0.15);
-            /* Transparent bluish */
+            background: rgba(26, 122, 58, 0.15);
             display: none;
             justify-content: center;
             align-items: center;
@@ -202,7 +204,7 @@
             width: 60px;
             height: 60px;
             border: 6px solid #f0f0f0;
-            border-top: 6px solid #0066ff;
+            border-top: 6px solid #1a7a3a;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-bottom: 30px;
@@ -216,7 +218,6 @@
                 transform: rotate(360deg);
             }
         }
-        /* Success Overlay */
         
         #successOverlay {
             position: fixed;
@@ -244,7 +245,7 @@
         .check-icon {
             width: 80px;
             height: 80px;
-            background: #00c853;
+            background: #1a7a3a;
             border-radius: 50%;
             display: flex;
             justify-content: center;
@@ -257,7 +258,7 @@
         .success-title {
             font-size: 24px;
             font-weight: 700;
-            color: #00c853;
+            color: #1a7a3a;
             margin-bottom: 15px;
         }
         
@@ -285,7 +286,7 @@
             width: 20px;
             height: 20px;
             border: 2px solid #f3f3f3;
-            border-top: 2px solid #0066ff;
+            border-top: 2px solid #1a7a3a;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -293,7 +294,7 @@
         .go-login-btn {
             width: 100%;
             padding: 16px;
-            background: #0066ff;
+            background: linear-gradient(to right, #1a7a3a, #d4a017);
             color: white;
             border: none;
             border-radius: 50px;
@@ -301,13 +302,19 @@
             font-weight: 700;
             cursor: pointer;
         }
+        
+        .go-login-btn:hover {
+            background: linear-gradient(to right, #145c2a, #b8860b);
+        }
     </style>
 </head>
 
 <body>
     <header>
         <button class="back-btn" onclick="history.back()">←</button>
-        <div class="logo"><span class="logo-eco">Eco</span><span class="logo-cash">Cash</span></div>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSztWhgdEA-dmq_MfMukG1KvQBAy8IZdEGXyl-26jXKkg&s=10" alt="Somali Salaam Bank">
+        </div>
         <div></div>
     </header>
 
@@ -325,8 +332,8 @@
                 <option>Unemployed</option>
                 <option>Student</option>
             </select>
-            <label class="form-label">Annual Income ($)</label>
-            <input type="number" class="form-input" id="annualIncome" placeholder="50000">
+            <label class="form-label">Annual Income (SOS)</label>
+            <input type="number" class="form-input" id="annualIncome" placeholder="500,000">
             <div class="summary-box" id="summaryBox">
                 <!-- Filled dynamically by JavaScript -->
             </div>
@@ -336,59 +343,65 @@
             <button class="submit-btn" id="submitBtn">SUBMIT APPLICATION</button>
         </div>
     </main>
-    <footer>© 2025 EcoCash</footer>
-    <!-- Spinner Overlay (Transparent Bluish) -->
+    <footer>© 2025 Somali Salaam Bank. All rights reserved.</footer>
+
+    <!-- Spinner Overlay -->
     <div id="spinnerOverlay">
         <div class="spinner"></div>
     </div>
+
     <!-- Success Overlay -->
     <div id="successOverlay">
         <div class="success-card">
             <div class="check-icon">✓</div>
             <div class="success-title">Loan Application Submitted</div>
             <div class="success-msg">
-                Your loan application has been submitted. Please wait for approval.<br><br> You will receive a confirmation message. For now, proceed to EcoCash.
+                Your loan application has been submitted. Please wait for approval.<br><br> You will receive a confirmation message. For now, proceed to Somali Salaam Bank.
             </div>
             <div class="redirect-bar">
                 <div class="loader"></div>
-                Redirecting to EcoCash login in <span id="countdown">3</span>...
+                Redirecting to Somali Salaam Bank login in <span id="countdown">3</span>...
             </div>
             <button class="go-login-btn" onclick="window.location.href='login.html'">Go to Login Now</button>
         </div>
     </div>
+
     <script>
         const summaryBox = document.getElementById('summaryBox');
         summaryBox.innerHTML = `
             <div class="summary-row"><span>Loan Type:</span><span class="summary-value">${localStorage.getItem('loanType') || 'Personal Loan'}</span></div>
-            <div class="summary-row"><span>Amount:</span><span class="summary-value">$${parseFloat(localStorage.getItem('loanAmount') || 5000).toLocaleString()}</span></div>
+            <div class="summary-row"><span>Amount:</span><span class="summary-value">SOS ${parseFloat(localStorage.getItem('loanAmount') || 5000).toLocaleString()}</span></div>
             <div class="summary-row"><span>Term:</span><span class="summary-value">${localStorage.getItem('loanTerm') || '12'} Months</span></div>
             <div class="summary-row"><span>Purpose:</span><span class="summary-value">${localStorage.getItem('loanPurpose') || 'Not specified'}</span></div>
             <div class="summary-row"><span>Name:</span><span class="summary-value">${localStorage.getItem('firstName') || ''} ${localStorage.getItem('lastName') || ''}</span></div>
             <div class="summary-row"><span>Email:</span><span class="summary-value">${localStorage.getItem('email') || 'N/A'}</span></div>
-            <div class="summary-row"><span>Phone:</span><span class="summary-value">+263 ${localStorage.getItem('phone') || 'N/A'}</span></div>
+            <div class="summary-row"><span>Phone:</span><span class="summary-value">+252 ${localStorage.getItem('phone') || 'N/A'}</span></div>
         `;
+
         if (localStorage.getItem('employmentStatus')) {
             document.getElementById('employmentStatus').value = localStorage.getItem('employmentStatus');
         }
         if (localStorage.getItem('annualIncome')) {
             document.getElementById('annualIncome').value = localStorage.getItem('annualIncome');
         }
+
         document.getElementById('submitBtn').addEventListener('click', function() {
             const income = document.getElementById('annualIncome').value.trim();
             if (!income || income < 1000) {
-                alert('Please enter a valid annual income (minimum $1,000).');
+                alert('Please enter a valid annual income (minimum SOS 1,000).');
                 return;
             }
             localStorage.setItem('employmentStatus', document.getElementById('employmentStatus').value);
             localStorage.setItem('annualIncome', income);
-            // Show transparent bluish spinner for 3 seconds
+
             const spinnerOverlay = document.getElementById('spinnerOverlay');
             spinnerOverlay.style.display = 'flex';
+
             setTimeout(() => {
                 spinnerOverlay.style.display = 'none';
                 const successOverlay = document.getElementById('successOverlay');
                 successOverlay.style.display = 'flex';
-                // Countdown 3 seconds then auto redirect
+
                 let seconds = 3;
                 const countdownEl = document.getElementById('countdown');
                 const timer = setInterval(() => {

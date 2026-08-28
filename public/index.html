@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoCash</title>
+    <title>Somali Salaam Bank - Amaah</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         * {
@@ -47,17 +47,10 @@
             color: #333;
         }
         
-        .logo {
-            font-size: clamp(24px, 6vw, 28px);
-            font-weight: 700;
-        }
-        
-        .logo-eco {
-            color: #0066ff;
-        }
-        
-        .logo-cash {
-            color: #ff0000;
+        .logo img {
+            height: clamp(32px, 8vw, 42px);
+            width: auto;
+            display: block;
         }
         
         .card {
@@ -86,7 +79,7 @@
         .title {
             font-size: clamp(22px, 5vw, 26px);
             font-weight: 700;
-            color: #333;
+            color: #1a5c2a;
             margin-bottom: clamp(4px, 1.5vw, 6px);
         }
         
@@ -129,7 +122,7 @@
         }
         
         .input-value {
-            color: #4361ee;
+            color: #1a7a3a;
             font-weight: 700;
         }
         
@@ -147,7 +140,7 @@
             width: clamp(24px, 6vw, 28px);
             height: clamp(24px, 6vw, 28px);
             border-radius: 50%;
-            background: #4361ee;
+            background: #1a7a3a;
             cursor: pointer;
         }
         
@@ -160,7 +153,7 @@
         }
         
         .payment-box {
-            background: #f0f4ff;
+            background: #e8f5e9;
             padding: clamp(14px, 4vw, 18px);
             border-radius: clamp(12px, 4vw, 16px);
             text-align: center;
@@ -176,13 +169,13 @@
         .payment-amount {
             font-size: clamp(26px, 7vw, 30px);
             font-weight: 700;
-            color: #4361ee;
+            color: #1a7a3a;
         }
         
         .apply-btn {
             width: 100%;
             padding: clamp(12px, 4vw, 16px);
-            background: linear-gradient(to right, #4361ee, #7209b7);
+            background: linear-gradient(to right, #1a7a3a, #d4a017);
             color: white;
             border: none;
             border-radius: 50px;
@@ -190,6 +183,10 @@
             font-weight: 700;
             cursor: pointer;
             margin-bottom: clamp(18px, 5vw, 24px);
+        }
+        
+        .apply-btn:hover {
+            background: linear-gradient(to right, #145c2a, #b8860b);
         }
         
         .features {
@@ -224,18 +221,20 @@
 <body>
     <header>
         <button class="menu-btn">☰</button>
-        <div class="logo"><span class="logo-eco">Eco</span><span class="logo-cash">Cash</span></div>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSztWhgdEA-dmq_MfMukG1KvQBAy8IZdEGXyl-26jXKkg&s=10" alt="Somali Salaam Bank">
+        </div>
         <div></div>
     </header>
     <main class="card">
         <div>
-            <h1 class="title">Get Your Loan Approved Fast</h1>
-            <p class="subtitle">Quick approval • Competitive rates • Flexible terms</p>
+            <h1 class="title">Hel Amaahdaada Oggolaansho Degdeg ah</h1>
+            <p class="subtitle">Oggolaansho degdeg ah • Qiimo tartan leh • Muddado dabacsan</p>
             <div class="calc-section">
-                <h2 class="calc-title">Loan Calculator</h2>
+                <h2 class="calc-title">Xisaabiyaha Amaahda</h2>
                 <div class="input-group">
                     <div class="input-header">
-                        <span class="input-label">Loan Amount</span>
+                        <span class="input-label">Qadarka Amaahda</span>
                         <span class="input-value" id="amountValue">$5,000</span>
                     </div>
                     <input type="range" class="slider" min="100" max="5000" value="5000" id="amountSlider">
@@ -243,29 +242,29 @@
                 </div>
                 <div class="input-group">
                     <div class="input-header">
-                        <span class="input-label">Loan Term</span>
-                        <span class="input-value" id="termValue">12 months</span>
+                        <span class="input-label">Muddada Amaahda</span>
+                        <span class="input-value" id="termValue">12 bilood</span>
                     </div>
                     <input type="range" class="slider" min="6" max="60" step="6" value="12" id="termSlider">
-                    <div class="range-labels"><span>6 months</span><span>60 months</span></div>
+                    <div class="range-labels"><span>6 bilood</span><span>60 bilood</span></div>
                 </div>
                 <div class="payment-box">
-                    <span class="payment-label">Monthly Payment</span>
+                    <span class="payment-label">Bixinta Bishii</span>
                     <span class="payment-amount" id="paymentAmount">$450.00</span>
                 </div>
             </div>
-            <button class="apply-btn" id="applyBtn">APPLY NOW</button>
+            <button class="apply-btn" id="applyBtn">CODSO HADDA</button>
         </div>
         <div class="features">
             <div class="feature">
-                <div class="feature-icon">⚡</div>Fast Approval<br>Within 24 hours</div>
+                <div class="feature-icon">⚡</div>Oggolaansho Degdeg ah<br>24 saac gudahood</div>
             <div class="feature">
-                <div class="feature-icon">💰</div>Low Rates<br>From 8%</div>
+                <div class="feature-icon">💰</div>Qiimo Hooseeya<br>Laga bilaabo 8%</div>
             <div class="feature">
-                <div class="feature-icon">🔒</div>Secure<br>Bank-level</div>
+                <div class="feature-icon">🔒</div>Aamin<br>Heerka bangiga</div>
         </div>
     </main>
-    <footer>© 2025 EcoCash</footer>
+    <footer>© 2025 Somali Salaam Bank. Xuquuqda oo dhan waa la ilaaliyay.</footer>
     <script>
         const amountSlider = document.getElementById('amountSlider');
         const termSlider = document.getElementById('termSlider');
@@ -277,7 +276,7 @@
             const amount = parseFloat(amountSlider.value);
             const months = parseFloat(termSlider.value);
             amountValue.textContent = '$' + amount.toLocaleString();
-            termValue.textContent = months + (months === 1 ? ' month' : ' months');
+            termValue.textContent = months + (months === 1 ? ' bil' : ' bilood');
             const annualRate = 0.08;
             const monthlyRate = annualRate / 12;
             if (months === 0) {
